@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>둘이 편의점 ふたりコンビニ</title>
-<meta name="description" content="ふたりで遊ぶ、小さなコンビニのゲームです。5問、1分くらい。登録はいりません。 / 둘이서 하는 작은 편의점 게임이에요. 가입은 필요 없어요.">
+<meta name="description" content="どちらかを選んで、相手の答えも当てる、ふたりのゲームです。5問、1分くらい。登録はいりません。 / 둘 중 하나를 고르고 상대 답도 맞혀 보는 게임이에요. 가입은 필요 없어요.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ふたりコンビニ 둘이 편의점">
-<meta property="og:description" content="5問、1分くらい。登録もログインもいりません。">
+<meta property="og:description" content="どちらかを選んで、相手の答えも当てるゲーム。5問、1分くらい。登録もログインもいりません。">
 <meta property="og:url" content="https://sulim-creator.github.io/futari-conbini/">
 <meta property="og:image" content="https://sulim-creator.github.io/futari-conbini/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -116,6 +116,17 @@ h2{font:400 24px/1.3 var(--pop);text-wrap:balance}h3{font:400 18px/1.4 var(--pop
 .card{position:relative}.card::after{content:"";position:absolute;right:14px;bottom:16px;width:38px;height:24px;opacity:.22;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#0000 2px 5px,var(--ink) 5px 6px,#0000 6px 8px,var(--ink) 8px 11px,#0000 11px 13px)}
 .slot{margin-top:auto;padding-top:10px;display:flex;gap:6px;min-height:56px}.slot .tok{animation:hop .42s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hop{0%{transform:translateY(-46px) scale(.7);opacity:0}60%{opacity:1}}
+.num{margin:0 auto 0 10px;font-size:14px}
+.turn{margin:14px -8px 0;padding:14px 12px 20px;border-radius:20px;background:#a9e2d1;transition:background .25s}.turn.y{background:#ffc3b0}
+.turn .ask{margin:0 0 12px;font:15px/1.4 var(--body)}.turn .ask b{display:block;font:400 24px/1.25 var(--pop)}.turn .tok{width:54px;height:54px;background:#fffffb}.turn .tok svg{width:46px;height:46px}.turn .tok.none{border-color:var(--red);background:#fffffb;font-size:26px}
+.turn .cards{padding:0}.turn .cards::after{display:none}.turn .card,.turn .card+.card{background:var(--paper);box-shadow:0 5px 0 #6fbfa9;min-height:150px}.turn.y .card,.turn.y .card+.card{box-shadow:0 5px 0 #ee937a}.turn .card+.card small{color:var(--sub)}.turn .card::after{display:none}
+.turn .slot{flex-wrap:wrap;min-height:44px}.chip{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 10px 3px 4px;background:#0d5556;color:#fff;font-size:13px;line-height:1.3}.chip b{font-weight:600;white-space:nowrap}.chip.y{background:#b82a15}.turn .chip .tok{width:26px;height:26px;border-width:0;font-size:16px;animation:none}.turn .chip .tok svg{width:23px;height:23px}
+.three{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;text-align:center}.three svg{display:block;width:100%;max-width:94px;margin:0 auto 4px}.three .pp{font-family:Jua,sans-serif}.three b{display:block;font:400 16px/1.3 var(--pop)}.three b:lang(ja){font-size:14px}.three small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--sub)}
+.from{display:flex;align-items:center;gap:10px;margin-bottom:10px;font:400 17px/1.35 var(--pop);color:var(--teal)}.from .tok{background:#8fd8c5}
+.done{display:flex;align-items:center;gap:12px;margin-top:20px;padding:14px 16px;border-radius:14px;background:var(--mint2);font:400 19px/1.35 var(--pop)}.done i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);display:grid;place-items:center}.done i svg{width:18px;height:18px}
+.folds{margin-top:14px;display:flex;flex-direction:column;align-items:flex-start}.fold{width:100%}.fold>.txt{display:block}.fold .hr{display:none}.fold .tone{margin-top:6px}
+#stage[data-dawn="0"]:not([data-small="0"]) #bar{padding-bottom:18px;background:linear-gradient(rgb(6 48 59/.92) 55%,rgb(6 48 59/0))}
+#stage[data-small="2"]{height:30vh;min-height:172px;max-height:330px}
 /* 이름 */
 label,.lab{display:block;margin-top:20px;font:400 17px/1.4 var(--pop)}
 .inp{width:100%;height:54px;margin-top:8px;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:0 14px;font-size:18px}.inp:focus{border-color:var(--teal);outline:0}
@@ -156,7 +167,7 @@ textarea.inp{height:auto;min-height:84px;padding:11px 14px;font-size:16px;line-h
 .cp.mine{background:var(--peach);color:var(--ink)}.cp.mine small{color:#7d4636}.cp.mine>b{color:var(--red);border-color:#f3a692}
 .log{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}.log summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border-radius:12px;background:var(--mint);cursor:pointer;list-style:none}.log summary::-webkit-details-marker{display:none}.log summary b{font:400 18px/1.3 var(--pop);flex:1}.log summary span{font-size:14px;color:var(--sub);text-align:end;line-height:1.4}.log details[open] summary{border-radius:12px 12px 0 0}.log .rwrap{margin-top:0;padding:0 0 6px}
 .gift{display:flex;align-items:center;gap:14px;margin-top:22px;border-radius:14px;background:var(--mint);padding:13px 16px}.gift p{font-size:15px;line-height:1.55}.gift b{font:400 18px/1.4 var(--pop);display:block}
-@media(min-width:900px){#app{display:block;min-height:100%}#stage,#stage[data-small="1"]{position:fixed;inset:0 480px 0 0;height:auto;min-height:0;max-height:none}main{width:480px;max-width:none;margin:0 0 0 auto;min-height:100%;padding-inline:34px}#ribbon,#tabs{margin-inline:-34px;padding-inline:34px}#tabs{padding-top:10px}h1{font-size:33px}}
+@media(min-width:900px){#app{display:block;min-height:100%}#stage,#stage[data-small="1"],#stage[data-small="2"]{position:fixed;inset:0 480px 0 0;height:auto;min-height:0;max-height:none}main{width:480px;max-width:none;margin:0 0 0 auto;min-height:100%;padding-inline:34px}#ribbon,#tabs{margin-inline:-34px;padding-inline:34px}#tabs{padding-top:10px}h1{font-size:33px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#fall{display:none}}
 </style>
 </head>
@@ -176,6 +187,8 @@ textarea.inp{height:auto;min-height:84px;padding:11px 14px;font-size:16px;line-h
   <clipPath id="cDoor"><rect x="224" y="386" width="70" height="200"/></clipPath>
 
   <symbol id="h0" viewBox="0 0 100 100"><circle cx="23" cy="28" r="14" fill="#925b40"/><circle cx="77" cy="28" r="14" fill="#925b40"/><circle cx="23" cy="29" r="7.5" fill="#e0a789"/><circle cx="77" cy="29" r="7.5" fill="#e0a789"/><ellipse cx="50" cy="56" rx="38" ry="33" fill="#b07653"/><path d="M88 56A38 33 0 0 1 26 81.600Q66 84 88 56Z" fill="#7d4a31" opacity=".28"/><ellipse cx="50" cy="67" rx="16" ry="11.500" fill="#f3d8b8"/><g class="eye"><ellipse cx="34" cy="53" rx="3.800" ry="4.800" fill="#2b1f1a"/><ellipse cx="66" cy="53" rx="3.800" ry="4.800" fill="#2b1f1a"/></g><ellipse cx="50" cy="62" rx="5.500" ry="3.800" fill="#3b2a24"/><path d="M50 65v3.500m-6 1.500q3 3.500 6 0q3 3.500 6 0" fill="none" stroke="#3b2a24" stroke-width="1.900" stroke-linecap="round"/><circle cx="23" cy="64" r="5.500" fill="#ff8f73" opacity=".5"/><circle cx="77" cy="64" r="5.500" fill="#ff8f73" opacity=".5"/></symbol>
+
+  <symbol id="hb" viewBox="0 0 100 100"><circle cx="23" cy="28" r="14" fill="#dcb583"/><circle cx="77" cy="28" r="14" fill="#dcb583"/><circle cx="23" cy="29" r="7.5" fill="#efb396"/><circle cx="77" cy="29" r="7.5" fill="#efb396"/><ellipse cx="50" cy="56" rx="38" ry="33" fill="#efd3a6"/><path d="M88 56A38 33 0 0 1 26 81.600Q66 84 88 56Z" fill="#c0935a" opacity=".28"/><ellipse cx="50" cy="67" rx="16" ry="11.500" fill="#fff6e6"/><g class="eye"><ellipse cx="34" cy="53" rx="3.800" ry="4.800" fill="#2b1f1a"/><ellipse cx="66" cy="53" rx="3.800" ry="4.800" fill="#2b1f1a"/></g><ellipse cx="50" cy="62" rx="5.500" ry="3.800" fill="#3b2a24"/><path d="M50 65v3.500m-6 1.500q3 3.500 6 0q3 3.500 6 0" fill="none" stroke="#3b2a24" stroke-width="1.900" stroke-linecap="round"/><circle cx="23" cy="64" r="5.500" fill="#ff8f73" opacity=".5"/><circle cx="77" cy="64" r="5.500" fill="#ff8f73" opacity=".5"/></symbol>
 
   <symbol id="h1" viewBox="0 0 100 100"><g transform="rotate(-7 36 30)"><ellipse cx="36" cy="24" rx="9.500" ry="23" fill="#fff4ec"/><ellipse cx="36" cy="25" rx="4.500" ry="16" fill="#ffb5a2"/></g><g transform="rotate(9 64 30)"><ellipse cx="64" cy="24" rx="9.500" ry="23" fill="#fff4ec"/><ellipse cx="64" cy="25" rx="4.500" ry="16" fill="#ffb5a2"/></g><ellipse cx="50" cy="63" rx="35" ry="29" fill="#fff4ec"/><path d="M85 63A35 29 0 0 1 28 85.600Q64 88 85 63Z" fill="#d9a894" opacity=".32"/><g class="eye"><ellipse cx="36" cy="60" rx="3.600" ry="4.800" fill="#3a2430"/><ellipse cx="64" cy="60" rx="3.600" ry="4.800" fill="#3a2430"/></g><path d="M46.500 66.500h7l-3.500 3.800z" fill="#f07b63" stroke="#f07b63" stroke-width="1.500" stroke-linejoin="round"/><path d="M50 70v2.500m-5 1.500q2.500 3 5 0q2.500 3 5 0" fill="none" stroke="#8a5650" stroke-width="1.800" stroke-linecap="round"/><circle cx="26" cy="70" r="5.500" fill="#ff9d86" opacity=".6"/><circle cx="74" cy="70" r="5.500" fill="#ff9d86" opacity=".6"/></symbol>
 
@@ -682,19 +695,21 @@ const Scene = (() => {
 <script>
 /* ── 화면 글: ko / ja ── */
 const UI = {
-ko:{ brand:'둘이 편의점', tabSet:'세트', tabWish:'1+1 쿠폰', tabLog:'영수증',
+ko:{ from:'{you:이} 보낸 게임이에요', me:'나는?', yo:'{you:은}?', cMe:'내 답', cYo:'맞히기', again:'다시 복사하기', fold:'보낼 글 보기, 말투 바꾸기', backS:'링크를 보내면 {you}도 이 영수증을 볼 수 있어요.', wishA:'1+1 쿠폰이 열렸어요. 같이 하고 싶은 걸 골라 둘 수 있어요.',
+  s3a:[['고르기','내 답과 상대 답'],['링크 보내기','상대도 골라요'],['영수증 보기','둘의 답이 나와요']], s3b:[['고르기','내 답과 상대 답'],['영수증 보기','둘의 답이 나와요'],['링크 보내기','상대도 봐요']],
+  brand:'둘이 편의점', tabSet:'세트', tabWish:'1+1 쿠폰', tabLog:'영수증',
   opening:'문 여는 중…',
-  h0:'창가 자리가 딱 두 개인 편의점', p0:'같은 다섯 문제에 따로 답하고, 상대가 뭘 고를지도 맞혀 봐요. 둘 다 끝내면 두 사람 몫의 영수증이 나와요.', b0:'첫 세트 고르기', f0:'다섯 문제, 1분쯤 걸려요. 읽음 표시는 없어요.',
-  hI:'{you:이} 옆자리를 맡아 뒀어요', pI:'창가 자리가 딱 두 개인 작은 편의점이에요. {you:은} 먼저 다섯 개를 골랐어요. 이어서 고르면 두 사람 몫의 영수증이 나와요.', bI:'골라 보기', fI:'가입은 필요 없고 1분쯤 걸려요. 읽음 표시도 없어요.', notme:'혹시 {you} 본인이세요?',
+  h0:'둘 중 하나를 고르고, 상대가 뭘 고를지 맞혀 보세요', p0:'같은 다섯 문제에 따로 답하고, 상대가 뭘 고를지도 맞혀 봐요. 둘 다 끝내면 두 사람 몫의 영수증이 나와요.', b0:'시작하기', f0:'다섯 문제, 1분이면 끝나요.',
+  hI:'둘 중 하나를 고르고, {you} 답도 맞혀 보세요', pI:'{you:은} 먼저 골랐어요. 다 고르면 두 사람 답이 바로 나와요.', bI:'시작하기', fI:'다섯 문제, 1분이면 끝나요. 가입은 필요 없어요.', notme:'혹시 {you} 본인이세요?',
   pN1:'{you:은} 벌써 골랐어요. 고르면 바로 영수증이 나와요.', pN0:'아직 둘 다 안 골랐어요. 먼저 골라도 좋아요.', bN:'이 세트 고르기', sendR:'영수증만 보내기',
-  q1:'먼저, 내 답을 눌러요', q2s:'이번엔 맞히기! {you:은} 뭘 골랐을까요?', q2:'이번엔 맞히기! {you:은} 뭘 고를까요?', back:'하나 전으로',
-  hS:'영수증에 적을 이름', lN:'이름이나 별명', hintOk:'상대 화면에는 ‘{y}’로 보여요.', hintNo:'한글로 적으면 상대 화면에는 가타카나로 보여요.', lA:'창가에 앉을 동물', bS1:'보내러 가기', bS2:'영수증 뽑기', bS3:'이걸로 바꾸기',
-  hT:'이제 보낼 차례예요', hTd:'다 골랐어요', hTw:'{you} 답을 기다리는 중이에요', hTr:'영수증을 보내요', pT:'아래 글을 복사해서 LINE이나 카카오톡에 붙여넣으세요. {you:은} 가입 없이 바로 열 수 있어요.', tone1:'존댓말', tone2:'반말', copy:'글과 링크 복사', copied:'복사했어요. 이제 붙여넣기만 하면 돼요.', copyFail:'복사가 막혀 있어요. 아래 글을 길게 눌러 복사해 주세요.', pv:'상대에게 보일 화면 미리 보기', wait:'{you:이} 고르면 영수증이 나와요. 급할 것 없어요.',
+  q1:'마음에 드는 쪽을 눌러요', q2s:'뭘 골랐을지 맞혀 보세요', q2:'뭘 고를지 맞혀 보세요', back:'하나 전으로',
+  hS:'마지막으로, 이름을 적어 주세요', lN:'이름이나 별명', hintOk:'상대 화면에는 ‘{y}’로 보여요.', hintNo:'한글로 적으면 상대 화면에는 가타카나로 보여요.', lA:'내 동물 고르기', bS1:'보내러 가기', bS2:'영수증 뽑기', bS3:'이걸로 바꾸기',
+  hT:'이제 이 링크를 보내세요', hTd:'다 골랐어요', hTw:'{you} 답을 기다리는 중이에요', hTr:'이 영수증을 보내세요', pT:'버튼을 누르면 글과 링크가 복사돼요. 대화방에 붙여넣으면 끝이에요.', tone1:'존댓말', tone2:'반말', copy:'링크 복사하기', copied:'복사했어요! 이제 대화방에 붙여넣으세요.', copyFail:'복사가 막혀 있어요. 아래 글을 길게 눌러 복사해 주세요.', pv:'상대에게 보일 화면 미리 보기', wait:'{you:이} 고른 뒤 보내 주는 링크를 누르면 영수증이 나와요. 급할 것 없어요.',
   pasteH:'답장으로 받은 링크', pasteH0:'받은 링크가 있나요?', pastePh:'여기에 붙여넣기', pasteB:'열기', pasteBad:'링크가 중간에 잘린 것 같아요. 받은 글을 통째로 다시 복사해 주세요.', pasteSame:'이미 받아 둔 내용이에요.',
   priv:'지금은 나만 열 수 있어요. 보내기 전에 공유 범위를 ‘링크가 있는 모든 사람’으로 바꿔 주세요.', priv0:'처음 보내기 전에, 이 페이지의 공유 범위가 ‘링크가 있는 모든 사람’인지 확인해 주세요. 그래야 상대가 열 수 있어요.', priv2:'초대한 사람만 열 수 있는 상태예요. 링크만으로 열게 하려면 공유 범위를 ‘링크가 있는 모든 사람’으로 바꿔 주세요.', privB:'공유 설정 열기',
   direct:'가게에 놔뒀어요. {you:이} 들르면 바로 볼 수 있어요.', orLink:'링크로도 보내기',
   xH:'한마디 더하기', xPh:'예: 오늘 눈 온대요. 따뜻하게 입어요.', xB:'일본어로 옮기기', xB2:'한국어로 옮기기', xBusy:'옮기는 중…', xErr:'지금은 옮기지 못했어요. 잠시 뒤에 다시 눌러 주세요.', xRm:'한마디 빼기',
-  hR:'{you} 몫이 도착했어요', pR:'두 사람이 다 골랐어요. 영수증을 뽑아 볼까요?', pRw:'새로 나온 쿠폰도 있어요.', bR:'영수증 뽑기',
+  hR:'{you:이} 답을 보냈어요', pR:'두 사람이 다 골랐어요. 영수증을 뽑아 볼까요?', pRw:'새로 나온 쿠폰도 있어요.', bR:'영수증 뽑기',
   bNext:'다음 세트 고르기', nextReady:'{you:은} 다음 세트도 골라 뒀어요.', bBoth:'다음 세트도 골라서 같이 보내기', bWish:'1+1 쿠폰 보기', wishOpen:'1+1 쿠폰이 열렸어요. 둘 다 고른 것만 보여요.', bDawn:'아침 맞이하기',
   rNo:'{n} 번째 영수증', both:'둘 다', same:'겹친 것', hit:'{who:이} 맞힌 수', got:'맞혔어요', wordH:'오늘의 말', talkH:'이어서 이야기할 것', giftH:'새로 들어온 것', foot:'교환과 환불은 안 돼요. 대신 또 들르면 돼요.',
   hW:'같이 하고 싶은 것', pWa:'마음 가는 대로 골라 두세요. {you:이} 고른 것과 겹치면 쿠폰이 돼요. 겹치지 않은 건 {you} 화면에 나오지 않아요.', pWb:'좋다고 느끼는 걸 골라 주세요. 둘 다 고른 것만 쿠폰이 돼요. 겹치지 않은 건 이 기기 밖으로 나가지 않아요.', wLock:'첫 영수증이 나오면 열려요.', wWait:'가게를 연 사람이 먼저 고르는 규칙이에요. {you:이} 고르고 나면 여기에 나타나요.',
@@ -705,21 +720,23 @@ ko:{ brand:'둘이 편의점', tabSet:'세트', tabWish:'1+1 쿠폰', tabLog:'�
   hM:'가게 설정', sndOn:'소리 켜기', sndOff:'소리 끄기', rename:'이름과 동물 바꾸기', reset:'가게 새로 열기', resetQ:'지금까지의 영수증과 쿠폰이 이 가게에서 사라져요.', resetY:'새로 열기', no:'그대로 두기', keepL:'기록은 두 사람의 기기와 주고받은 링크 안에만 있어요. 대화방에 있는 마지막 링크를 열면 다른 기기에서도 이어져요.', keepD:'기록은 이 페이지의 저장 공간에 남아요. 초대받은 사람만 볼 수 있어요.', close:'가게로 돌아가기',
   pvR:'미리 보기예요. 여기서 고른 건 저장되지 않아요.', pvX:'돌아가기',
   hC:'다른 가게의 링크예요', pC:'이 링크를 열면 지금 가게 대신 그 가게가 열려요.', cY:'이 링크의 가게 열기', cN:'지금 가게 그대로 두기', menu:'설정', sound:'소리', help:'사용법', helpL:'사용법 보기', helpX:'알겠어요', gH:'이렇게 해요', gE:'영수증 {n}장이 모이면 가게에 아침이 와요. 하루에 하나씩, 천천히 해도 돼요.',
-  ga:[['둘 중 하나를 눌러요','첫 번째는 내 답, 두 번째는 상대 답 맞히기예요. 다섯 문제면 끝나요.'],['링크를 보내요','‘글과 링크 복사’를 누르고, LINE이나 카카오톡에 붙여넣어요.'],['상대도 골라요','상대는 받은 링크를 열기만 하면 돼요. 다 고르면 새 링크를 보내 줘요.'],['영수증을 봐요','그 링크를 열면 두 사람 답이 함께 나와요. 같은 걸 골랐으면 1+1 도장이 찍혀요.'],['1+1 쿠폰은 덤이에요','같이 하고 싶은 걸 골라 두세요. 둘 다 고른 것만 보여요.']],
-  gb:[['둘 중 하나를 눌러요','첫 번째는 내 답, 두 번째는 상대 답 맞히기예요. 다섯 문제면 끝나요.'],['링크를 보내요','‘글과 링크 복사’를 누르고, LINE이나 카카오톡에 붙여넣어요. 다음 다섯 문제도 미리 골라 같이 보낼 수 있어요.'],['상대가 열어 봐요','내가 보낸 링크를 열면 상대에게도 영수증이 나와요.'],['영수증을 봐요','다 고르면 두 사람 답이 함께 나와요. 같은 걸 골랐으면 1+1 도장이 찍혀요.'],['1+1 쿠폰은 덤이에요','같이 하고 싶은 걸 골라 두세요. 둘 다 고른 것만 보여요.']], dbErr:'저장이 안 되고 있어요. 연결을 확인한 뒤 다시 열어 주세요.' },
-ja:{ brand:'ふたりコンビニ', tabSet:'セット', tabWish:'1+1クーポン', tabLog:'レシート',
+  ga:[['둘 중 하나를 눌러요','‘나는?’에서 내 답을 누르고, 바로 이어서 상대 답을 맞혀요. 다섯 문제면 끝나요.'],['링크를 보내요','‘링크 복사하기’를 누르고, 대화방에 붙여넣어요.'],['상대도 골라요','상대는 받은 링크를 열기만 하면 돼요. 다 고르면 새 링크를 보내 줘요.'],['영수증을 봐요','그 링크를 열면 두 사람 답이 함께 나와요. 같은 걸 골랐으면 1+1 도장이 찍혀요.'],['1+1 쿠폰은 덤이에요','같이 하고 싶은 걸 골라 두세요. 둘 다 고른 것만 보여요.']],
+  gb:[['둘 중 하나를 눌러요','‘나는?’에서 내 답을 누르고, 바로 이어서 상대 답을 맞혀요. 다섯 문제면 끝나요.'],['링크를 보내요','‘링크 복사하기’를 누르고, 대화방에 붙여넣어요. 다음 다섯 문제도 미리 골라 같이 보낼 수 있어요.'],['상대가 열어 봐요','내가 보낸 링크를 열면 상대에게도 영수증이 나와요.'],['영수증을 봐요','다 고르면 두 사람 답이 함께 나와요. 같은 걸 골랐으면 1+1 도장이 찍혀요.'],['1+1 쿠폰은 덤이에요','같이 하고 싶은 걸 골라 두세요. 둘 다 고른 것만 보여요.']], dbErr:'저장이 안 되고 있어요. 연결을 확인한 뒤 다시 열어 주세요.' },
+ja:{ from:'{you}から届いたゲームです', me:'あなたは?', yo:'{you}は?', cMe:'あなた', cYo:'予想', again:'もう一度コピー', fold:'送る文を見る・口調を変える', backS:'リンクを送ると、{you}もこのレシートを見られます。', wishA:'1+1クーポンが使えるようになりました。一緒にしたいことを選んでおけます。',
+  s3a:[['選ぶ','自分と相手'],['送る','相手も選ぶ'],['レシート','ふたりの答え']], s3b:[['選ぶ','自分と相手'],['レシート','ふたりの答え'],['送る','相手にも届く']],
+  brand:'ふたりコンビニ', tabSet:'セット', tabWish:'1+1クーポン', tabLog:'レシート',
   opening:'お店を開けています…',
-  h0:'窓ぎわに、|席がふたつだけの|コンビニ', p0:'同じ5つの質問に別々に答えて、相手がどちらを選ぶかも当ててみます。ふたりとも終わると、ふたり分のレシートが出ます。', b0:'最初の|セットを選ぶ', f0:'5問、1分くらい。既読はつきません。',
-  hI:'{you}が、|となりの席を|取っておいて|くれました', pI:'窓ぎわに席がふたつだけの、小さなコンビニです。{you}は、もう5つ選び終えています。あなたも選ぶと、ふたり分のレシートが出ます。', bI:'選んでみる', fI:'登録はいりません。1分くらいで終わります。既読もつきません。', notme:'{you}ご本人ですか?',
+  h0:'どちらかを|選んで、|相手の答えも|当ててみましょう', p0:'同じ5つの質問に別々に答えて、相手がどちらを選ぶかも当ててみます。ふたりとも終わると、ふたり分のレシートが出ます。', b0:'はじめる', f0:'5問、1分くらいで終わります。',
+  hI:'どちらかを|選んで、|{you}の答えも|当ててみましょう', pI:'{you}はもう選んでいます。選び終わると、ふたりの答えがすぐに見られます。', bI:'はじめる', fI:'5問、1分くらいで終わります。登録はいりません。', notme:'{you}ご本人ですか?',
   pN1:'{you}はもう選びました。あなたが選ぶと、すぐにレシートが出ます。', pN0:'まだふたりとも選んでいません。先に選んでもいいですよ。', bN:'このセットを選ぶ', sendR:'レシートだけ送る',
-  q1:'まず、自分の答えを選ぶ', q2s:'つぎは予想!{you}は、どっちを選んだでしょう?', q2:'つぎは予想!{you}は、どっちを選ぶでしょう?', back:'ひとつ戻る',
-  hS:'レシートに|書く名前', lN:'名前かニックネーム', hintOk:'相手の画面では「{y}」と表示されます。', hintNo:'ひらがなで書くと、相手の画面ではハングルで表示されます。', lA:'窓ぎわに座るどうぶつ', bS1:'送る準備をする', bS2:'レシートを出す', bS3:'これに変える',
-  hT:'あとは|送るだけです', hTd:'選び|終わりました', hTw:'{you}の答えを|待っています', hTr:'レシートを|送ります', pT:'下の文をコピーして、LINEやカカオトークに貼りつけてください。{you}は登録なしですぐ開けます。', tone1:'です・ます', tone2:'タメ口', copy:'文とリンクをコピー', copied:'コピーしました。あとは貼りつけるだけです。', copyFail:'コピーできませんでした。下の文を長押ししてコピーしてください。', pv:'相手に見える画面を確認する', wait:'{you}が選ぶと、レシートが出ます。急がなくて大丈夫です。',
+  q1:'好きなほうを押してください', q2s:'どちらを選んだか、当ててみましょう', q2:'どちらを選ぶか、当ててみましょう', back:'ひとつ戻る',
+  hS:'さいごに、|名前を|書いてください', lN:'名前かニックネーム', hintOk:'相手の画面では「{y}」と表示されます。', hintNo:'ひらがなで書くと、相手の画面ではハングルで表示されます。', lA:'自分のどうぶつ', bS1:'送る準備をする', bS2:'レシートを出す', bS3:'これに変える',
+  hT:'あとは、|リンクを|送るだけです', hTd:'選び|終わりました', hTw:'{you}の答えを|待っています', hTr:'レシートを|送りましょう', pT:'ボタンを押すと、文とリンクがコピーされます。トークに貼りつけたら、おしまいです。', tone1:'です・ます', tone2:'タメ口', copy:'リンクをコピー', copied:'コピーしました!トークに貼りつけてください。', copyFail:'コピーできませんでした。下の文を長押ししてコピーしてください。', pv:'相手に見える画面を確認する', wait:'{you}が選んだあとに送ってくれるリンクを開くと、レシートが出ます。急がなくて大丈夫です。',
   pasteH:'返事でもらったリンク', pasteH0:'もらったリンクがありますか?', pastePh:'ここに貼りつけ', pasteB:'開く', pasteBad:'リンクが途中で切れているようです。もらった文をまるごとコピーし直してください。', pasteSame:'もう受け取っている内容です。',
   priv:'今は自分しか開けません。送る前に、共有の範囲を「リンクを知っている全員」に変えてください。', priv0:'はじめて送る前に、このページの共有の範囲が「リンクを知っている全員」になっているか確認してください。そうすると、相手が開けます。', priv2:'招待した人だけが開ける状態です。リンクだけで開けるようにするには、共有の範囲を「リンクを知っている全員」に変えてください。', privB:'共有の設定を開く',
   direct:'お店に置いておきました。{you}がお店に寄ると、すぐに見られます。', orLink:'リンクでも送る',
   xH:'ひと言そえる', xPh:'例:今日は雪みたいです。あたたかくしてくださいね。', xB:'日本語にする', xB2:'韓国語にする', xBusy:'訳しています…', xErr:'今は訳せませんでした。少し待ってから、もう一度押してください。', xRm:'ひと言を外す',
-  hR:'{you}の分が|届きました', pR:'ふたりとも選びました。レシートを出しましょう。', pRw:'新しいクーポンも出ています。', bR:'レシートを出す',
+  hR:'{you}の答えが|届きました', pR:'ふたりとも選びました。レシートを出しましょう。', pRw:'新しいクーポンも出ています。', bR:'レシートを出す',
   bNext:'次のセットを選ぶ', nextReady:'{you}は、次のセットも選んでいます。', bBoth:'次のセットも選んで、|一緒に送る', bWish:'1+1クーポンを見る', wishOpen:'1+1クーポンが使えるようになりました。ふたりとも選んだものだけが見えます。', bDawn:'朝をむかえる',
   rNo:'{n}枚目のレシート', both:'ふたりとも', same:'重なったもの', hit:'{who}が当てた数', got:'当たり', wordH:'今日のことば', talkH:'このあとの話題', giftH:'新しく入ったもの', foot:'返品・交換はできません。かわりに、また寄ってください。',
   hW:'一緒に|したいこと', pWa:'気になるものを選んでおいてください。{you}が選んだものと重なると、クーポンになります。重ならなかったものは、{you}の画面には出ません。', pWb:'いいなと思うものを選んでください。ふたりとも選んだものだけが、クーポンになります。重ならなかったものは、この端末の外に出ません。', wLock:'最初のレシートが出ると、選べるようになります。', wWait:'お店を開けた人が先に選ぶルールです。{you}が選ぶと、ここに出ます。',
@@ -730,8 +747,8 @@ ja:{ brand:'ふたりコンビニ', tabSet:'セット', tabWish:'1+1クーポン
   hM:'お店の設定', sndOn:'音を出す', sndOff:'音を消す', rename:'名前とどうぶつを変える', reset:'お店を開け直す', resetQ:'これまでのレシートとクーポンが、このお店から消えます。', resetY:'開け直す', no:'このままにする', keepL:'記録は、ふたりの端末と、やりとりしたリンクの中だけにあります。トークにある最後のリンクを開けば、別の端末でもつづけられます。', keepD:'記録はこのページの保存場所に残ります。招待された人だけが見られます。', close:'お店に戻る',
   pvR:'プレビューです。ここで選んだものは保存されません。', pvX:'もどる',
   hC:'別のお店の|リンクです', pC:'このリンクを開くと、今のお店のかわりに、そのお店が開きます。', cY:'このリンクのお店を開く', cN:'今のお店のままにする', menu:'設定', sound:'音', help:'使いかた', helpL:'使いかたを見る', helpX:'わかりました', gH:'あそびかた', gE:'レシートが{n}枚たまると、お店に朝が来ます。1日にひとつずつ、ゆっくりで大丈夫です。',
-  ga:[['どちらかを選ぶ','1回目は自分の答え、2回目は相手の答えの予想です。5問で終わります。'],['リンクを送る','「文とリンクをコピー」を押して、LINEやカカオトークに貼りつけます。'],['相手も選ぶ','相手は、もらったリンクを開くだけです。選び終わると、新しいリンクを送ってくれます。'],['レシートを見る','そのリンクを開くと、ふたりの答えが一緒に出ます。同じ答えには、1+1のスタンプがつきます。'],['1+1クーポンは、おまけ','一緒にしたいことを選んでおきましょう。ふたりとも選んだものだけが見えます。']],
-  gb:[['どちらかを選ぶ','1回目は自分の答え、2回目は相手の答えの予想です。5問で終わります。'],['リンクを送り返す','「文とリンクをコピー」を押して、LINEなどに貼りつけます。次の5問も先に選んで、一緒に送れます。'],['相手が開く','送ったリンクを相手が開くと、相手の画面にもレシートが出ます。'],['レシートを見る','選び終わると、ふたりの答えが一緒に出ます。同じ答えには、1+1のスタンプがつきます。'],['1+1クーポンは、おまけ','一緒にしたいことを選んでおきましょう。ふたりとも選んだものだけが見えます。']], dbErr:'保存できていません。接続を確認して、開き直してください。' }
+  ga:[['どちらかを選ぶ','「あなたは?」で自分の答えを押して、つづけて相手の答えを当てます。5問で終わります。'],['リンクを送る','「リンクをコピー」を押して、トークに貼りつけます。'],['相手も選ぶ','相手は、もらったリンクを開くだけです。選び終わると、新しいリンクを送ってくれます。'],['レシートを見る','そのリンクを開くと、ふたりの答えが一緒に出ます。同じ答えには、1+1のスタンプがつきます。'],['1+1クーポンは、おまけ','一緒にしたいことを選んでおきましょう。ふたりとも選んだものだけが見えます。']],
+  gb:[['どちらかを選ぶ','「あなたは?」で自分の答えを押して、つづけて相手の答えを当てます。5問で終わります。'],['リンクを送り返す','「リンクをコピー」を押して、トークに貼りつけます。次の5問も先に選んで、一緒に送れます。'],['相手が開く','送ったリンクを相手が開くと、相手の画面にもレシートが出ます。'],['レシートを見る','選び終わると、ふたりの答えが一緒に出ます。同じ答えには、1+1のスタンプがつきます。'],['1+1クーポンは、おまけ','一緒にしたいことを選んでおきましょう。ふたりとも選んだものだけが見えます。']], dbErr:'保存できていません。接続を確認して、開き直してください。' }
 };
 /* 대화방에 붙여넣을 글: [존댓말, 반말] */
 const MSG = {
@@ -777,7 +794,8 @@ const yomi = (n,l) => l==='ja' ? (/[가-힣]/.test(n)?toKana(n):'') : (/^[ぁ-�
 
 /* ── 상태 ── */
 let S=null, L='ko', pv=null, clash=null, linked=false, opening=false, owner=false, access=null, sample=null, shareCtl=null, dbErr=false;
-let ui; const newUi=()=>({tab:'set',step:null,i:0,p:[],g:[],name:'',av:0,show:0,tone:0,x:'',xOut:'',w:null,wEdit:false,more:false,msg:''}); ui=newUi();
+let TONE=1; try{ TONE=localStorage.getItem(KEY+'-t')==='0'?0:1; }catch{}
+let ui; const newUi=()=>({tab:'set',step:null,i:0,p:[],g:[],name:'',av:0,show:0,tone:TONE,fold:'',x:'',xOut:'',w:null,wEdit:false,more:false,msg:''}); ui=newUi();
 const fresh = () => ({sid:1+Math.floor(Math.random()*65534),ny:today()<=7?1:0,me:'a',a:null,b:null,r:[],w:{a:null,m:0,u:0},mine:0,mineDone:0,seen:0,seenM:0,sent:'',sentLv:0,doneLv:0});
 const order = s => s.ny?[0,1,2,3,4,5,6,7,8]:[1,2,3,4,5,6,7,8];
 const level = s => { let n=0; while(s.r[n]?.a&&s.r[n]?.b) n++; return n; };
@@ -845,17 +863,19 @@ const bitsOf = a => a.reduce((n,v,i)=>n|(v<<i),0);
 
 /* ── 화면들 ── */
 const pasteBox = (k,note='',quiet=0) => `<hr class="hr">${note?`<p class="fine">${note}</p>`:''}<label for="paste">${t(k)}</label><div class="row"><input id="paste" class="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('pastePh')}"><button type="button" data-act="paste">${t('pasteB')}</button></div><p class="err" id="pasteErr" role="status" ${ui.msg&&!quiet?'':'hidden'}>${ui.msg&&!quiet?t(ui.msg):''}</p>`;
+const fold = (k,l,body) => `<div class="fold"><button type="button" class="txt" data-act="fold" data-v="${k}" aria-expanded="${ui.fold===k}">${t(l)}</button>${ui.fold===k?body():''}</div>`;
+const pasteFold = (quiet=0) => ui.msg&&!quiet?pasteBox('pasteH0'):fold('paste','pasteH0',()=>pasteBox('pasteH','',1));
 function vStart(lv,r){ const yo=opp(S.me), set=SETS[order(S)[lv]], ready1=!!r[yo];
-  if(opening) return `<h1>${t('h0')}</h1><p class="lead">${t('p0')}</p>${btn('pick',t('opening'),'','disabled')}`;
-  if(!S[S.me]&&S[yo]&&lv===0) return `<h1>${t('hI')}</h1><p class="lead">${t('pI')}</p>${btn('pick',t('bI'))}<p class="fine">${t('fI')}</p><p style="display:flex;flex-wrap:wrap;column-gap:22px"><button type="button" class="txt" data-act="help">${t('helpL')}</button>${pv?'':`<button type="button" class="txt" data-act="iam">${t('notme')}</button>`}</p>`;
-  if(!has(S)) return `${ui.msg&&!ui.near?`<div class="warn" style="margin:0 0 22px" role="alert"><p>${t(ui.msg)}</p></div>`:''}<h1>${t('h0')}</h1><p class="lead">${t('p0')}</p>${btn('pick',t('b0'))}<p class="fine">${t('f0')}</p><h2 style="margin-top:28px">${t('gH')}</h2>${guide(0)}${pasteBox('pasteH0','',!ui.near)}`;
+  if(opening) return `<h1>${t('h0')}</h1>${three()}${btn('pick',t('opening'),'','disabled')}`;
+  if(!S[S.me]&&S[yo]&&lv===0) return `<p class="from">${token(yo)}<span>${t('from')}</span></p><h1>${t('hI')}</h1>${three()}${btn('pick',t('bI'))}<p class="fine">${t('pI')} ${t('fI')}</p>${pv?'':`<button type="button" class="txt" data-act="iam">${t('notme')}</button>`}`;
+  if(!has(S)) return `${ui.msg&&!ui.near?`<div class="warn" style="margin:0 0 22px" role="alert"><p>${t(ui.msg)}</p></div>`:''}<h1>${t('h0')}</h1>${three()}${btn('pick',t('b0'))}<p class="fine">${t('f0')}</p>${pasteFold(!ui.near)}`;
   const send=dirty()&&!direct()&&!pv;
-  return `<h1>${tx(set.t)}</h1><p class="lead">${t(ready1?'pN1':'pN0')}</p>${btn('pick',t('bN'))}${send?btn('send',t('sendR'),'two'):''}${night()}${ready1?'':pasteBox('pasteH')}`; }
+  return `<h1>${tx(set.t)}</h1><p class="lead">${t(ready1?'pN1':'pN0')}</p>${btn('pick',t('bN'))}${send?btn('send',t('sendR'),'two'):''}${night()}${ready1?'':pasteFold()}`; }
 function vPick(){ const lv=level(S), q=SETS[order(S)[lv]].q[ui.i], mine=ui.p.length>ui.i, done=ui.g.length>ui.i, me=S.me, yo=opp(me);
-  const slot=c=>`<span class="slot">${mine&&ui.p[ui.i]===c?token(me):''}${done&&ui.g[ui.i]===c?token(yo):''}</span>`;
-  return `<div class="step"><span class="pips" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<ui.i?'on':i===ui.i?'now':''}"></i>`).join('')}</span>${ui.i||mine?`<button type="button" class="txt" data-act="back">${t('back')}</button>`:''}</div>
-  <h1 class="q" id="q" tabindex="-1">${tx(q.q)}</h1><p class="ask" role="status">${token(mine?yo:me)}<span>${mine?t(S.r[lv]?.[yo]?'q2s':'q2'):t('q1')}</span></p>
-  <div class="cards">${[q.a,q.b].map((o,c)=>`<button type="button" class="card" data-act="card" data-v="${c}" ${done?'disabled':''}><strong>${tx(o)}</strong>${sub(o)}${slot(c)}</button>`).join('')}</div>`; }
+  const who=mine?yo:me, chip=(k,s)=>`<span class="chip ${k===me?'m':'y'}">${token(k)}<b>${t(s)}</b></span>`, slot=c=>`<span class="slot">${mine&&ui.p[ui.i]===c?chip(me,'cMe'):''}${done&&ui.g[ui.i]===c?chip(yo,'cYo'):''}</span>`;
+  return `<div class="step"><span class="pips" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<ui.i?'on':i===ui.i?'now':''}"></i>`).join('')}</span><span class="num">${ui.i+1} / 5</span>${ui.i||mine?`<button type="button" class="txt" data-act="back">${t('back')}</button>`:''}</div>
+  <h1 class="q" id="q" tabindex="-1">${tx(q.q)}</h1><div class="turn ${mine?'y':'m'}"><p class="ask" role="status">${token(who)}<span><b>${t(mine?'yo':'me')}</b> ${mine?t(S.r[lv]?.[yo]?'q2s':'q2'):t('q1')}</span></p>
+  <div class="cards">${[q.a,q.b].map((o,c)=>`<button type="button" class="card" data-act="card" data-v="${c}" ${done?'disabled':''}><strong>${tx(o)}</strong>${sub(o)}${slot(c)}</button>`).join('')}</div></div>`; }
 const hint = () => { const n=ui.name.trim(), y=n&&yomi(n,otherL(L)); return y&&y!==n?t('hintOk',{y}): n&&/^[\x20-\x7e]+$/.test(n)?'':t('hintNo'); };
 function vSign(){ const fin=!!S.r[level(S)]?.[opp(S.me)];
   return `<h1>${t('hS')}</h1><label for="nm">${t('lN')}</label><input id="nm" class="inp" maxlength="10" autocomplete="off" value="${esc(ui.name)}"><p class="fine" id="hint" role="status">${hint()}</p>
@@ -869,13 +889,14 @@ const outText = () => [ui.xOut,MSG[kind()][toL()][ui.tone],SHARE+'#'+encode(S)].
 function vSent(){ const lv=level(S), sealed=!!S.r[lv]?.[S.me], T=toL(), m=MSG[kind()], code=encode(S);
   if(direct()&&!ui.link) return `<h1>${t('hTd')}</h1><p class="lead">${t('direct')}</p>${night()}<p style="display:flex;flex-wrap:wrap;column-gap:22px"><button type="button" class="txt" data-act="orlink">${t('orLink')}</button><button type="button" class="txt" data-act="pick">${t('editW')}</button></p>`;
   const open=owner&&(access?access!=='public':lv===0);
-  const idle=sealed&&!pv&&!dirty()&&!ui.ok; return `<h1>${t(idle?'hTw':sealed?'hT':'hTr')}</h1><p class="lead">${t(idle?'wait':'pT')}</p>${open?`<div class="warn"><p>${t(!access?'priv0':access==='owner'?'priv':'priv2')}</p>${shareCtl?btn('share',t('privB')):''}</div>`:''}
-  <div class="tone" role="group">${[0,1].map(i=>`<button type="button" data-act="tone" data-v="${i}" aria-pressed="${ui.tone===i}">${t('tone'+(i+1))}</button>`).join('')}</div>
+  const idle=sealed&&!pv&&!dirty()&&!ui.ok, ok=ui.ok===1;
+  const text=()=>`<div class="tone" role="group">${[0,1].map(i=>`<button type="button" data-act="tone" data-v="${i}" aria-pressed="${ui.tone===i}">${t('tone'+(i+1))}</button>`).join('')}</div>
   ${sample&&!pv?(ui.xOpen||ui.xOut?`<label for="ex">${t('xH')}</label><textarea id="ex" class="inp" maxlength="200" rows="2" placeholder="${t('xPh')}">${esc(ui.x)}</textarea>${btn('tr',ui.xBusy?t('xBusy'):t(T==='ja'?'xB':'xB2'),'two',ui.xBusy?'disabled':'')}${ui.xErr?`<p class="err" role="status">${t('xErr')}</p>`:''}${ui.xOut?`<button type="button" class="txt" data-act="xrm">${t('xRm')}</button>`:''}`:`<div><button type="button" class="txt" data-act="xopen">${t('xH')}</button></div>`):''}
-  <div class="msg" id="msg"><p lang="${T}">${ui.xOut?esc(ui.xOut)+'<br>':''}${esc(m[T][ui.tone])}</p><p class="url">${esc(SHARE.replace('https://',''))}#${esc(code.slice(0,14))}…</p>${T===L?'':`<p class="mean" lang="${L}">${ui.xOut?esc(ui.x)+' ':''}${esc(m[L][ui.tone])}</p>`}</div>
-  ${btn('copy',t('copy'),idle?'two':'')}<p class="fine" id="copied" role="status">${ui.ok===1?t('copied'):ui.ok===2?t('copyFail'):''}</p>${ui.ok===2?`<textarea id="raw" class="inp" readonly rows="5">${esc(outText())}</textarea>`:''}
-  <p style="display:flex;flex-wrap:wrap;column-gap:22px">${sealed&&!S[opp(S.me)]?`<button type="button" class="txt" data-act="pv">${t('pv')}</button>`:''}${sealed&&!pv&&dirty()?`<button type="button" class="txt" data-act="pick">${t('editW')}</button>`:''}</p>
-  ${sealed?pasteBox('pasteH',idle?'':t('wait')):btn('home',t('close'),'two')}`; }
+  <div class="msg" id="msg"><p lang="${T}">${ui.xOut?esc(ui.xOut)+'<br>':''}${esc(m[T][ui.tone])}</p><p class="url">${esc(SHARE.replace('https://',''))}#${esc(code.slice(0,14))}…</p>${T===L?'':`<p class="mean" lang="${L}">${ui.xOut?esc(ui.x)+' ':''}${esc(m[L][ui.tone])}</p>`}</div>`;
+  return `<h1>${t(idle?'hTw':sealed?'hT':'hTr')}</h1>${ok?'':`<p class="lead">${t(idle?'wait':'pT')}</p>`}${open?`<div class="warn"><p>${t(!access?'priv0':access==='owner'?'priv':'priv2')}</p>${shareCtl?btn('share',t('privB')):''}</div>`:''}
+  ${ok?`<p class="done" role="status"><i>${TICK}</i><span>${t('copied')}</span></p>`:''}${btn('copy',t(ok||idle?'again':'copy'),ok||idle?'two':'')}${ui.ok===2?`<p class="err" role="status">${t('copyFail')}</p><textarea id="raw" class="inp" readonly rows="5">${esc(outText())}</textarea>`:''}${ok&&sealed?`<p class="fine">${t('wait')}</p>`:''}
+  <div class="folds">${fold('text','fold',text)}${sealed&&!S[opp(S.me)]?`<button type="button" class="txt" data-act="pv">${t('pv')}</button>`:''}${sealed&&!pv&&dirty()?`<button type="button" class="txt" data-act="pick">${t('editW')}</button>`:''}${sealed&&(idle||ok||ui.msg)?pasteFold():''}</div>
+  ${sealed?'':btn('home',t('close'),'two')}`; }
 const vArrived = () => `<h1>${t('hR')}</h1><p class="lead">${t('pR')}${S.me==='a'&&(S.w.m&~S.seenM)?' '+t('pRw'):''}</p>${btn('print',t('bR'))}${night()}`;
 
 const LOGO='<svg viewBox="0 0 118 40" aria-hidden="true"><g fill="#0f3231"><path d="M19 37V13L9 19V8L22 1H33V37Z"/><path d="M53 9H64V15H72V25H64V31H53V25H45V15H53Z"/><path d="M89 37V13L79 19V8L92 1H103V37Z"/></g></svg>';
@@ -890,10 +911,10 @@ function receipt(i){ const r=S.r[i], set=SETS[order(S)[i]], me=S.me, yo=opp(me),
   <div class="word"><p class="rl">${t('wordH')}</p><b lang="${otherL(L)}">${esc(wd[0])}</b><span>${esc(wd[1])}</span><small>${esc(wd[2])}</small></div><hr class="dash">
   <p class="rl">${t('talkH')}</p><p>${tx(set.talk)}</p><hr class="dash">${bars(encode({...S,r:S.r.slice(0,i+1)}))}<footer>${t('foot')}</footer></article></div>`; }
 function vReceipt(){ const i=ui.show, set=SETS[order(S)[i]], N=order(S).length, lv=level(S), next=S.r[lv]?.[opp(S.me)], done=lv>=N, wishNew=S.me==='b'&&S.w.a!=null&&!S.mineDone;
-  const go = pv?btn('pvx',t('pvX')): done?btn('home',t('bDawn')): next?`<p class="lead">${t('nextReady')}</p>${btn('pick',t('bNext'))}`: dirty()&&!direct()?btn('pick',t('bBoth'))+btn('send',t('sendR'),'two'): btn('pick',t('bNext'));
+  const go = pv?btn('pvx',t('pvX')): done?btn('home',t('bDawn')): next?`<p class="lead">${t('nextReady')}</p>${btn('pick',t('bNext'))}`: dirty()&&!direct()?`<p class="lead">${t('backS')}</p>`+btn('send',t('sendR'))+btn('pick',t('bBoth'),'two'): btn('pick',t('bNext'));
   return `<div class="${ui.fresh?'printing':''}" id="prn"><div class="printer"></div>${receipt(i)}</div>
   <div class="gift"><svg viewBox="${GIFT[order(S)[i]]}" width="84" height="84" aria-hidden="true" style="flex:none"><use href="#f${order(S)[i]}" class="gfx"/></svg><p><b>${t('giftH')}: ${tx(set.gift.n)}</b>${tx(set.gift.t)}</p></div>
-  ${wishNew?`<p class="lead">${t('wishOpen')}</p>${btn('wish',t('bWish'),'two')}`:''}${go}`; }
+  ${go}${wishNew?`<p class="lead">${t('wishOpen')}</p>${btn('wish',t('bWish'),'two')}`:S.me==='a'&&S.w.a==null&&!pv?`<p class="lead">${t('wishA')}</p>${btn('wish',t('bWish'),'two')}`:''}`; }
 const GIFT=['366 560 132 90','722 440 70 92','286 480 58 120','158 496 76 110','574 540 180 140','330 215 340 100','330 500 66 104','506 556 86 92','20 236 200 210'];
 function coupon(i,c=''){ const u=S.w.u>>i&1; return `<li class="cp ${c} ${u?'used':''}"><b>1+1</b><div><p>${tx(WISH[i])}</p>${sub(WISH[i])}${i===WN-1&&!u?`<small>${t('last')}</small>`:''}${c?'':`<button type="button" data-act="use" data-v="${i}" aria-pressed="${!!u}">${t(u?'used':'use')}</button>`}</div></li>`; }
 const each = m => WISH.map((_,i)=>i).filter(i=>m>>i&1);
@@ -914,6 +935,12 @@ const PIC = {
   got:()=>`<path d="M34 8H114Q122 8 122 16V50Q122 58 114 58H48L32 70 36 58Q26 58 26 50V16Q26 8 34 8Z" fill="#ffdfd3"/><g fill="#0f3231"><rect x="50" y="20" width="60" height="6" rx="3"/><rect x="50" y="31" width="46" height="6" rx="3"/></g><rect x="50" y="43" width="40" height="5" rx="2.500" fill="#d8351e"/><circle cx="20" cy="58" r="18" fill="#ffab97"/><use href="#h${(S[opp(S.me)]||{av:1}).av}" x="4" y="42" width="32" height="32"/>`,
   rcpt:()=>`<path d="M30 4H96V74l-5.500-5-5.500 5-5.500-5-5.500 5-5.500-5-5.500 5-5.500-5-5.500 5-5.500-5-5.500 5-5.500-5-5.500 5z" fill="#fff" stroke="#b9e6d5" stroke-width="2"/><rect x="22" y="1" width="82" height="8" rx="4" fill="#0a3337"/><g fill="#0f3231"><rect x="40" y="18" width="24" height="6" rx="3"/><rect x="40" y="32" width="32" height="4" rx="2"/><rect x="40" y="41" width="22" height="4" rx="2"/><rect x="40" y="50" width="30" height="4" rx="2"/></g><g transform="rotate(-14 88 44)"><circle cx="88" cy="44" r="17" fill="#fffffb" stroke="#d8351e" stroke-width="3"/><text x="88" y="50" text-anchor="middle" font-size="15" fill="#d8351e" class="pp">1+1</text></g>`,
   cp:()=>`<path d="M8 14H34A6 6 0 0 0 46 14H116Q122 14 122 20V60Q122 66 116 66H46A6 6 0 0 0 34 66H8Q2 66 2 60V20Q2 14 8 14Z" fill="#d8351e"/><path d="M40 24V58" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/><text x="20" y="46" text-anchor="middle" font-size="16" fill="#fff" class="pp">1+1</text><g fill="#fff"><rect x="54" y="30" width="54" height="6" rx="3"/><rect x="54" y="43" width="36" height="5" rx="2.500" opacity=".8"/></g>` };
+const fA=()=>S[S.me]?'h'+S[S.me].av:S.me==='a'?'h0':'hb', fB=()=>S[opp(S.me)]?'h'+S[opp(S.me)].av:S.me==='a'?'hb':'h0';
+const PIC3 = {
+  pick:()=>`<rect x="6" y="12" width="44" height="62" rx="9" fill="#8fd8c5"/><rect x="54" y="12" width="44" height="62" rx="9" fill="#ffc9b8"/><rect x="15" y="21" width="26" height="6" rx="3" fill="#0f3231"/><rect x="63" y="21" width="26" height="6" rx="3" fill="#0f3231"/><use href="#${fA()}" x="9" y="31" width="38" height="38"/><use href="#${fB()}" x="57" y="31" width="38" height="38"/><circle cx="92" cy="33" r="10" fill="#d8351e"/><text x="92" y="38.500" text-anchor="middle" font-size="15" fill="#fff" class="pp">?</text>`,
+  send:()=>`<path d="M30 6H92Q100 6 100 14V34Q100 42 92 42H52L42 52 43 42H30Q22 42 22 34V14Q22 6 30 6Z" fill="#0d5556"/><rect x="32" y="15" width="56" height="5" rx="2.500" fill="#f4fff9"/><rect x="32" y="27" width="38" height="5" rx="2.500" fill="#8ff0cf"/><use href="#${fA()}" x="4" y="42" width="42" height="42"/><path d="M56 66H88M80 58l8 8-8 8" fill="none" stroke="#d8351e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  rcpt:()=>`<path d="M26 6H78V62l-4.300-4-4.300 4-4.300-4-4.300 4-4.300-4-4.300 4-4.300-4-4.300 4-4.300-4-4.300 4-4.300-4-4.300 4z" fill="#fff" stroke="#b9e6d5" stroke-width="2"/><rect x="20" y="3" width="64" height="7" rx="3.500" fill="#0a3337"/><rect x="34" y="18" width="22" height="5" rx="2.500" fill="#0f3231"/><rect x="34" y="29" width="16" height="4" rx="2" fill="#0f3231"/><g transform="rotate(-12 68 28)"><circle cx="68" cy="28" r="14" fill="#fffffb" stroke="#d8351e" stroke-width="2.500"/><text x="68" y="33" text-anchor="middle" font-size="12.500" fill="#d8351e" class="pp">1+1</text></g><use href="#${fA()}" x="12" y="42" width="40" height="40"/><use href="#${fB()}" x="52" y="42" width="40" height="40"/>` };
+const three = () => `<ol class="three">${UI[L][S.me==='b'?'s3b':'s3a'].map(([b,s],i)=>`<li><svg viewBox="0 0 104 84" aria-hidden="true">${PIC3[(S.me==='b'?['pick','rcpt','send']:['pick','send','rcpt'])[i]]()}</svg><b>${i+1}. ${esc(b)}</b><small>${esc(s)}</small></li>`).join('')}</ol>`;
 function guide(all){ const g=UI[L][S.me==='b'?'gb':'ga'], k=S.me==='b'?[['pick',0],['rcpt',3],['send',1],['got',2]]:[['pick',0],['send',1],['got',2],['rcpt',3]]; if(all) k.push(['cp',4]);
   return `<ol class="how">${k.map(([p,i],n)=>`<li><svg viewBox="0 0 124 80" aria-hidden="true">${PIC[p]()}</svg><div><b>${i<4?`<span>${n+1}</span>`:''}${wb(g[i][0])}</b><p>${wb(g[i][1])}</p></div></li>`).join('')}</ol>`; }
 const vHelp = () => `<h1>${t('gH')}</h1>${guide(1)}<p class="fine">${t('gE',{n:order(S).length})}</p>${btn('help',t('helpX'))}`;
@@ -925,9 +952,9 @@ function vSet(){ const lv=level(S), N=order(S).length; if(ui.step==='pick') retu
 
 let lastView='';
 function render(){ const R=document.documentElement; R.lang=L; if(!S) S=fresh();
-  const tabs=!ui.step&&!ui.more&&!ui.help&&!clash&&has(S)&&S[S.me], small=!!ui.step&&ui.step!=='print'||ui.more||ui.help||ui.tab!=='set';
+  const tabs=!ui.step&&!ui.more&&!ui.help&&!clash&&has(S)&&S[S.me]&&S.seen>0, small=!!ui.step&&ui.step!=='print'||ui.more||ui.help||ui.tab!=='set';
   if(!tabs) { if(!ui.more&&!clash&&ui.step) ui.tab='set'; }
-  $('#stage').dataset.small=small?1:0; $('#bar b').textContent=t('brand');
+  $('#stage').dataset.small=small?1:!S.seen?2:0; $('#bar b').textContent=t('brand');
   for(const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed',b.dataset.v===L);
   $('#menu').setAttribute('aria-label',t('menu')); $('#help').setAttribute('aria-label',t('help')); $('#help').setAttribute('aria-expanded',!!ui.help);
   $('#ribbon').hidden=!pv; if(pv){ const k=L; L=pv.L; $('#ribbon').lang=L; $('#ribbon').innerHTML=`<span>${t('pvR')}</span><button type="button" data-act="pvx">${t('pvX')}</button>`; L=k; }
@@ -949,6 +976,7 @@ function take(code){ const T=decode(code); if(!T) return 'pasteBad'; if(!has(S))
 function setL(l){ L=l; if(!pv) try{ localStorage.setItem(KEY+'-l',l); }catch{} }
 function opened(){ if(!opening) return; opening=false; render(); }
 const act = {
+  fold(v){ ui.fold=ui.fold===v?'':v; ui.msg=''; render(); $(`[data-act=fold][data-v="${v}"]`)?.focus({preventScroll:true}); },
   lang(v){ setL(v); render(); }, more(){ ui.more=!ui.more; ui.help=false; ui.sure=false; ui.msg=''; render(); }, help(){ ui.help=!ui.help; ui.more=false; render(); }, sound(){ snd.on=!snd.on; try{ localStorage.setItem(KEY+'-s',snd.on?1:0); }catch{} snd.ding(); render(); },
   tab(v){ ui.tab=v; ui.w=null; ui.wEdit=false; ui.msg=''; render(); }, wish(){ ui.step=null; act.tab('wish'); }, home(){ ui.step=null; ui.tab='set'; ui.ok=0; render(); },
   pick(){ if(!S[S.me]&&S.me==='b'&&S.a?.av===ui.av) ui.av=ui.av===1?2:1; Object.assign(ui,{step:'pick',tab:'set',i:0,p:[],g:[],fresh:false,ok:0}); snd.ding(); render(); },
@@ -959,7 +987,7 @@ const act = {
   name(){ const n=ui.name.trim(); if(!n) return; S[S.me]={n:n.slice(0,10),av:ui.av,l:ui.rename?S[S.me].l:L}; if(ui.rename){ ui.rename=false; ui.step=null; keep(); return render(); } seal(); },
   rename(){ Object.assign(ui,{more:false,step:'sign',rename:true,name:S[S.me].n,av:S[S.me].av}); render(); },
   print(){ const i=S.seen; S.seen=i+1; Object.assign(ui,{step:'print',show:i,fresh:true}); snd.print(); keep(); render(); },
-  send(){ ui.step='send'; ui.tab='set'; ui.ok=0; ui.link=true; render(); }, orlink(){ ui.link=true; render(); }, tone(v){ ui.tone=+v; ui.ok=0; render(); },
+  send(){ ui.step='send'; ui.tab='set'; ui.ok=0; ui.link=true; render(); }, orlink(){ ui.link=true; render(); }, tone(v){ ui.tone=TONE=+v; try{ localStorage.setItem(KEY+'-t',v); }catch{} ui.ok=0; render(); },
   async copy(){ let ok=1; try{ await navigator.clipboard.writeText(outText()); }catch{ ok=2; } ui.ok=ok; if(!pv){ S.sent=mineKey(S,S.me); S.sentLv=level(S); keep(); } render(); if(ok===2){ const r=$('#raw'); r?.focus(); r?.select(); } },
   share(){ shareCtl?.set({open:true}); }, paste(){ const c=findCode($('#paste').value); ui.msg=c?take(c):'pasteBad'; ui.near=true; if(!ui.msg){ ui.more=false; ui.step=null; ui.tab='set'; } render(); },
   iam(){ S.me=opp(S.me); S.seen=level(S); setL(S[S.me].l); keep(); render(); },
